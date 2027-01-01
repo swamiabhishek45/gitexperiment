@@ -3,9 +3,10 @@
 version: 1
 jobs:
   test:
-    image: alpine:3.20
+    image: buildpack-deps:bookworm-scm
     steps:
-      - run: 'echo "Replace this step with your build and test commands"'
+      - run: git rev-parse --verify HEAD
+      - run: test -s .forge/config.yml
 workflows:
   main:
     jobs: [test]
