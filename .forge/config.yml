@@ -1,0 +1,12 @@
+# Forge CI config. Every push and pull request runs the jobs below.
+# Edit the image and steps to fit your build.
+version: 1
+jobs:
+  test:
+    image: buildpack-deps:bookworm-scm
+    steps:
+      - run: git rev-parse --verify HEAD
+      - run: test -s .forge/config.yml
+workflows:
+  main:
+    jobs: [test]
