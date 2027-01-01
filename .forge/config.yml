@@ -1,0 +1,11 @@
+# Forge CI config. Every push and pull request runs the jobs below.
+# Edit the image and steps to fit your build.
+version: 1
+jobs:
+  test:
+    image: alpine:3.20
+    steps:
+      - run: 'echo "Replace this step with your build and test commands"'
+workflows:
+  main:
+    jobs: [test]
