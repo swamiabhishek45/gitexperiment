@@ -7,6 +7,8 @@ jobs:
     steps:
       - run: git rev-parse --verify HEAD
       - run: test -s .forge/config.yml
+      - run: git diff --exit-code HEAD
+      - run: git ls-files --error-unmatch .forge/config.yml
 workflows:
   main:
     jobs: [test]
